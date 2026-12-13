@@ -78,7 +78,7 @@
     "optimize-css-assets-webpack-plugin": "^6.0.1",
     "putout": "^42.4.2",
     "request": "^2.81.0",
-    "serve-once": "^3.0.0",
+    "serve-once": "^4.0.1",
     "socket.io-client": "^4.0.0",
     "style-loader": "^4.0.0",
     "superc8": "^12.3.1",
