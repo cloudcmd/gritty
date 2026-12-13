@@ -31,6 +31,8 @@ jobs:
         run: madrun --init
       - name: Lint
         run: redrun lint
+      - name: Build
+        run: redrun build
       - name: Coverage
         run: redrun coverage report
       - name: Coveralls

@@ -15,7 +15,7 @@ export default {
     'fix:lint': () => run('lint', '--fix'),
     'watch:test': () => run('watcher', 'npm test'),
     'watcher': () => 'nodemon -w test -w client -w server --exec',
-    'build-progress': () => 'webpack --progress',
+    'build-progress': () => 'rspack build',
     '6to5:client': () => run('build-progress', '--mode production'),
     '6to5:client:dev': async () => `NODE_ENV=development ${await run('build-progress', '--mode development')}`,
     'watch:client': () => run('6to5:client', '--watch'),
@@ -29,7 +29,7 @@ export default {
     ]),
     'build:client': () => run('6to5:client'),
     'build:client:dev': () => run('6to5:client:dev'),
-    'watch:lint': async () => `nodemon -w client -w server -w webpack.config.js -x ${await run('lint')}`,
+    'watch:lint': async () => `nodemon -w client -w server -w rspack.config.js -x ${await run('lint')}`,
     'report': () => 'c8 report --reporter=lcov',
     
     'coverage': async () => [env, `c8 ${await cutEnv('test')}`],

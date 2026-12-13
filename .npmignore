@@ -5,7 +5,7 @@
 
 .*
 
-webpack.config.js
+rspack.config.js
 
 client
 test
