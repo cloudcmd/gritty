@@ -58,7 +58,7 @@
     "yargs-parser": "^22.0.0"
   },
   "devDependencies": {
-    "@babel/core": "^7.0.0",
+    "@babel/core": "^8.1.7",
     "@babel/preset-env": "^7.0.0",
     "@iocmd/wait": "^2.1.0",
     "@xterm/addon-fit": "^0.11.0",
