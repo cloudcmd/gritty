@@ -6,7 +6,7 @@ import {test, stub} from 'supertape';
 import currify from 'currify';
 import {io} from 'socket.io-client';
 import wait from '@iocmd/wait';
-import serveOnce from 'serve-once';
+import {serveOnce} from 'serve-once';
 import {gritty} from '#gritty/server';
 import {connect} from '../before.js';
 

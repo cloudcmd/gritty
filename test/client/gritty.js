@@ -41,9 +41,10 @@ test('gritty: Terminal: new', (t) => {
         Terminal,
         WebglAddon: stub(),
     });
-    t.ok(Terminal.calledWithNew(), 'should have been called with new');
+    
     after();
     
+    t.ok(Terminal.calledWithNew(), 'should have been called with new');
     t.end();
 });
 
@@ -57,9 +58,9 @@ test('gritty: Terminal: args', (t) => {
         fontFamily: _defaultFontFamily,
         allowProposedApi: true,
         fontWeightBold: 'normal',
-        'theme': {
-            'background': '#141920',
-            'foreground': '#dcdcdc',
+        theme: {
+            background: '#141920',
+            foreground: '#dcdcdc',
         },
     };
     
@@ -69,9 +70,9 @@ test('gritty: Terminal: args', (t) => {
         WebglAddon,
     });
     
-    t.calledWith(Terminal, [args], 'should have been called with args');
-    
     after();
+    
+    t.calledWith(Terminal, [args], 'should have been called with args');
     t.end();
 });
 
@@ -88,9 +89,9 @@ test('gritty: Terminal: args: fontFamily', (t) => {
         fontFamily,
         allowProposedApi: true,
         fontWeightBold: 'normal',
-        'theme': {
-            'background': '#141920',
-            'foreground': '#dcdcdc',
+        theme: {
+            background: '#141920',
+            foreground: '#dcdcdc',
         },
     };
     
@@ -101,9 +102,9 @@ test('gritty: Terminal: args: fontFamily', (t) => {
         WebglAddon,
     });
     
-    t.calledWith(Terminal, [args], 'should have been called with args');
-    
     after();
+    
+    t.calledWith(Terminal, [args], 'should have been called with args');
     t.end();
 });
 
@@ -118,9 +119,10 @@ test('gritty: Terminal: open', (t) => {
         Terminal,
         WebglAddon,
     });
-    t.calledWith(open, [el], 'should have been called');
+    
     after();
     
+    t.calledWith(open, [el], 'should have been called');
     t.end();
 });
 
@@ -135,9 +137,10 @@ test('gritty: Terminal: focus', (t) => {
         Terminal,
         WebglAddon,
     });
-    t.calledWithNoArgs(focus, 'should have been called');
+    
     after();
     
+    t.calledWithNoArgs(focus, 'should have been called');
     t.end();
 });
 

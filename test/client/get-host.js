@@ -8,10 +8,9 @@ test('gritty: get-host: origin', (t) => {
         origin,
     };
     
-    t.equal(getHost(), origin, 'should return origin');
-    
     delete globalThis.location;
     
+    t.equal(getHost(), origin, 'should return origin');
     t.end();
 });
 
@@ -21,9 +20,8 @@ test('gritty: get-host: no origin', (t) => {
         host: 'localhost',
     };
     
-    t.equal(getHost(), 'http://localhost', 'should return host');
-    
     delete globalThis.location;
     
+    t.equal(getHost(), 'http://localhost', 'should return host');
     t.end();
 });

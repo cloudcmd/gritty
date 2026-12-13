@@ -18,9 +18,8 @@ test('gritty: get-el: string', (t) => {
     
     getEl(el);
     
-    t.calledWith(querySelector, [el], 'should call querySelector');
-    
     delete globalThis.document;
     
+    t.calledWith(querySelector, [el], 'should call querySelector');
     t.end();
 });
