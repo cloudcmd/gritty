@@ -1,5 +1,5 @@
 import process from 'node:process';
-import path, {dirname} from 'node:path';
+import {dirname} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import debug from 'debug';
 import Router from 'router';
@@ -69,9 +69,8 @@ function _terminalFn(options, req, res, next) {
 }
 
 function staticFn(req, res) {
-    const file = path.normalize(DIR_ROOT + req.url);
-    
-    res.sendFile(file, {
+    res.sendFile(req.url, {
+        root: DIR_ROOT,
         dotfiles: 'allow',
     });
 }

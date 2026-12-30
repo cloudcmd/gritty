@@ -1,4 +1,8 @@
 import {stripVTControlCharacters} from 'node:util';
+import http from 'node:http';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {mkdtemp, writeFile, rm} from 'node:fs/promises';
 import process from 'node:process';
 import {once} from 'node:events';
 import {tryCatch} from 'try-catch';
@@ -11,6 +15,18 @@ import {gritty} from '#gritty/server';
 import {connect} from '../before.js';
 
 const {request} = serveOnce(gritty);
+
+const getStatus = (port, path) => new Promise((resolve, reject) => {
+    http
+        .get({
+            port,
+            path,
+        }, (res) => {
+            res.resume();
+            resolve(res.statusCode);
+        })
+        .on('error', reject);
+});
 
 test('gritty: listen: args: no', (t) => {
     const [error] = tryCatch(gritty.listen);
@@ -280,5 +296,22 @@ test('gritty: server: socket: authCheck', async (t) => {
     done();
     
     t.pass('should emit accepet');
+    t.end();
+});
+
+test('gritty: server: static: path traversal', async (t) => {
+    const dir = await mkdtemp(join(tmpdir(), 'gritty-'));
+    const secret = join(dir, 'secret.txt');
+    await writeFile(secret, 'secret');
+    
+    const {port, done} = await connect();
+    const status = await getStatus(port, `/gritty${'/..'.repeat(20)}${secret}`);
+    
+    done();
+    await rm(dir, {
+        recursive: true,
+    });
+    
+    t.equal(status, 403, 'should forbid reading outside of the package');
     t.end();
 });
