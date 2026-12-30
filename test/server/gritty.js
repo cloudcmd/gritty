@@ -2,7 +2,11 @@ import {stripVTControlCharacters} from 'node:util';
 import http from 'node:http';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
-import {mkdtemp, writeFile, rm} from 'node:fs/promises';
+import {
+    mkdtemp,
+    writeFile,
+    rm,
+} from 'node:fs/promises';
 import process from 'node:process';
 import {once} from 'node:events';
 import {tryCatch} from 'try-catch';
@@ -302,6 +306,7 @@ test('gritty: server: socket: authCheck', async (t) => {
 test('gritty: server: static: path traversal', async (t) => {
     const dir = await mkdtemp(join(tmpdir(), 'gritty-'));
     const secret = join(dir, 'secret.txt');
+    
     await writeFile(secret, 'secret');
     
     const {port, done} = await connect();

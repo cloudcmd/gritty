@@ -1,15 +1,14 @@
-import path, {dirname} from 'node:path';
+import path from 'node:path';
 import {env} from 'node:process';
-import {fileURLToPath} from 'node:url';
 import {readFileSync} from 'node:fs';
 import rspack from '@rspack/core';
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = dirname(__filename);
+const __dirname = import.meta.dirname;
 const dir = './client';
 const browserslist = readFileSync(new URL('./.browserslistrc', import.meta.url), 'utf8')
     .split('\n')
     .filter(Boolean);
+
 const isDev = env.NODE_ENV === 'development';
 
 const dist = path.resolve(__dirname, 'dist');

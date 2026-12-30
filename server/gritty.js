@@ -1,6 +1,4 @@
 import process from 'node:process';
-import {dirname} from 'node:path';
-import {fileURLToPath} from 'node:url';
 import debug from 'debug';
 import Router from 'router';
 import currify from 'currify';
@@ -8,8 +6,7 @@ import wraptile from 'wraptile';
 import _pty from 'node-pty';
 import stringArgv from 'string-to-argv';
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = dirname(__filename);
+const __dirname = import.meta.dirname;
 const log = debug('gritty');
 const isFn = (a) => typeof a === 'function';
 const isBool = (a) => typeof a === 'boolean';
@@ -56,7 +53,8 @@ export function gritty(options = {}) {
         .get(staticFn);
     
     return router;
-};
+}
+
 function _terminalFn(options, req, res, next) {
     const {prefix = '/gritty'} = options;
     
